@@ -1,0 +1,1519 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Genz-Collabs — Your Campus Social World</title>
+<meta name="description" content="Exclusive inter-college social networking platform for students. Connect, collaborate, and vibe with students from top colleges.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,300&display=swap" rel="stylesheet">
+<style>
+/* ===================== RESET & ROOT ===================== */
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --bg:#06060f;
+  --bg2:#0d0d1a;
+  --bg3:#13131f;
+  --card:#17172a;
+  --card2:#1e1e32;
+  --glass:rgba(255,255,255,0.04);
+  --glass2:rgba(255,255,255,0.07);
+  --border:rgba(255,255,255,0.07);
+  --border2:rgba(255,255,255,0.13);
+  --border3:rgba(255,255,255,0.2);
+  --text:#eeeeff;
+  --text2:#9898bb;
+  --text3:#55557a;
+  --accent:#a78bfa;
+  --accent2:#7c3aed;
+  --pink:#f472b6;
+  --pink2:#ec4899;
+  --teal:#2dd4bf;
+  --amber:#fbbf24;
+  --green:#34d399;
+  --red:#f87171;
+  --blue:#60a5fa;
+  --glow:rgba(167,139,250,0.12);
+  --glow2:rgba(167,139,250,0.06);
+  --grad1:linear-gradient(135deg,#a78bfa,#f472b6);
+  --grad2:linear-gradient(135deg,#7c3aed,#a78bfa);
+  --grad3:linear-gradient(135deg,#a78bfa,#2dd4bf);
+}
+html{scroll-behavior:smooth}
+body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--text);overflow-x:hidden;-webkit-font-smoothing:antialiased}
+h1,h2,h3,h4,h5,.brand{font-family:'Sora',sans-serif}
+a{text-decoration:none;color:inherit}
+button{font-family:'DM Sans',sans-serif;cursor:pointer}
+input,textarea,select{font-family:'DM Sans',sans-serif}
+img{max-width:100%}
+
+/* ===================== SCROLLBAR ===================== */
+::-webkit-scrollbar{width:5px}
+::-webkit-scrollbar-track{background:transparent}
+::-webkit-scrollbar-thumb{background:var(--border2);border-radius:10px}
+
+/* ===================== NOISE OVERLAY ===================== */
+body::before{
+  content:'';position:fixed;inset:0;
+  background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.03'/%3E%3C/svg%3E");
+  pointer-events:none;z-index:0;opacity:0.4
+}
+
+/* ===================== UTILITIES ===================== */
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)}
+.flex{display:flex}.items-center{align-items:center}.justify-between{justify-content:space-between}
+.gap-2{gap:8px}.gap-3{gap:12px}.gap-4{gap:16px}
+.w-full{width:100%}.h-full{height:100%}
+
+/* ===================== GLASS MORPHISM ===================== */
+.glass{
+  background:var(--glass);
+  backdrop-filter:blur(20px);
+  -webkit-backdrop-filter:blur(20px);
+  border:1px solid var(--border);
+}
+.glass-strong{
+  background:rgba(255,255,255,0.06);
+  backdrop-filter:blur(40px);
+  -webkit-backdrop-filter:blur(40px);
+  border:1px solid var(--border2);
+}
+
+/* ===================== ONBOARDING SCREEN ===================== */
+#onboard{
+  position:fixed;inset:0;z-index:999;
+  background:var(--bg);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  transition:opacity 0.6s cubic-bezier(0.4,0,0.2,1),transform 0.6s cubic-bezier(0.4,0,0.2,1);
+}
+#onboard.exit{opacity:0;transform:scale(1.04);pointer-events:none}
+
+.ob-bg{position:absolute;inset:0;overflow:hidden}
+.ob-orb{position:absolute;border-radius:50%;filter:blur(80px);opacity:0.35;animation:orbFloat 8s ease-in-out infinite}
+.ob-orb:nth-child(1){width:500px;height:500px;background:radial-gradient(circle,#a78bfa,transparent);top:-100px;left:-100px;animation-delay:0s}
+.ob-orb:nth-child(2){width:400px;height:400px;background:radial-gradient(circle,#f472b6,transparent);bottom:-80px;right:-80px;animation-delay:2s}
+.ob-orb:nth-child(3){width:300px;height:300px;background:radial-gradient(circle,#2dd4bf,transparent);top:40%;left:60%;animation-delay:4s}
+@keyframes orbFloat{0%,100%{transform:translate(0,0) scale(1)}33%{transform:translate(30px,-20px) scale(1.05)}66%{transform:translate(-20px,30px) scale(0.95)}}
+
+.ob-content{position:relative;z-index:1;text-align:center;padding:0 24px;max-width:560px}
+.ob-logo{
+  width:80px;height:80px;border-radius:24px;
+  background:var(--grad1);
+  display:inline-flex;align-items:center;justify-content:center;
+  font-family:'Sora',sans-serif;font-weight:800;font-size:30px;color:#fff;
+  margin-bottom:28px;
+  box-shadow:0 0 60px rgba(167,139,250,0.5);
+  animation:logoPulse 3s ease-in-out infinite;
+}
+@keyframes logoPulse{0%,100%{box-shadow:0 0 40px rgba(167,139,250,0.4)}50%{box-shadow:0 0 80px rgba(167,139,250,0.7)}}
+.ob-tag{
+  display:inline-flex;align-items:center;gap:6px;
+  background:var(--glow);border:1px solid rgba(167,139,250,0.3);
+  border-radius:20px;padding:5px 14px;
+  font-size:12px;color:var(--accent);font-weight:500;
+  margin-bottom:20px;letter-spacing:0.04em;
+}
+.ob-title{
+  font-size:clamp(36px,7vw,64px);font-weight:800;line-height:1.1;
+  background:var(--grad1);-webkit-background-clip:text;-webkit-text-fill-color:transparent;
+  margin-bottom:16px;
+}
+.ob-sub{font-size:17px;color:var(--text2);line-height:1.6;margin-bottom:40px;font-weight:400}
+.ob-actions{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.btn-primary{
+  padding:14px 32px;border-radius:14px;border:none;
+  background:var(--grad1);color:#fff;font-size:15px;font-weight:600;
+  font-family:'Sora',sans-serif;
+  transition:all 0.3s cubic-bezier(0.34,1.56,0.64,1);
+  box-shadow:0 4px 24px rgba(167,139,250,0.3);
+}
+.btn-primary:hover{transform:translateY(-2px) scale(1.02);box-shadow:0 8px 40px rgba(167,139,250,0.45)}
+.btn-primary:active{transform:scale(0.98)}
+.btn-ghost{
+  padding:14px 32px;border-radius:14px;
+  border:1px solid var(--border2);background:var(--glass);
+  color:var(--text);font-size:15px;font-weight:500;
+  font-family:'Sora',sans-serif;backdrop-filter:blur(20px);
+  transition:all 0.2s;
+}
+.btn-ghost:hover{border-color:var(--border3);background:var(--glass2);transform:translateY(-1px)}
+.ob-trust{display:flex;align-items:center;gap:12px;justify-content:center;margin-top:28px}
+.ob-avatars{display:flex}
+.ob-av{width:28px;height:28px;border-radius:50%;border:2px solid var(--bg);background:var(--grad1);display:flex;align-items:center;justify-content:center;font-size:11px;margin-left:-8px}
+.ob-av:first-child{margin-left:0}
+.ob-trust-text{font-size:13px;color:var(--text3)}
+.ob-trust-text strong{color:var(--text2)}
+
+/* ===================== NAV BAR ===================== */
+.navbar{
+  position:fixed;top:16px;left:50%;transform:translateX(-50%);
+  width:calc(100% - 32px);max-width:1100px;
+  z-index:100;
+  background:rgba(6,6,15,0.7);
+  backdrop-filter:blur(30px);-webkit-backdrop-filter:blur(30px);
+  border:1px solid var(--border2);
+  border-radius:20px;
+  padding:12px 20px;
+  display:flex;align-items:center;gap:16px;
+  transition:all 0.3s;
+}
+.nav-logo{
+  display:flex;align-items:center;gap:10px;
+  font-family:'Sora',sans-serif;font-weight:700;font-size:18px;color:var(--text);
+  flex-shrink:0;
+}
+.nav-logo-icon{
+  width:34px;height:34px;border-radius:10px;
+  background:var(--grad1);
+  display:flex;align-items:center;justify-content:center;
+  font-size:16px;font-weight:800;color:#fff;
+}
+.nav-links{display:flex;align-items:center;gap:4px;margin-left:auto}
+.nav-link{
+  padding:7px 14px;border-radius:10px;
+  font-size:14px;font-weight:500;color:var(--text2);
+  transition:all 0.2s;border:1px solid transparent;
+}
+.nav-link:hover{color:var(--text);background:var(--glass)}
+.nav-link.active{color:var(--accent);background:var(--glow);border-color:rgba(167,139,250,0.2)}
+.nav-actions{display:flex;gap:8px;align-items:center}
+.btn-nav{
+  padding:8px 18px;border-radius:10px;font-size:14px;font-weight:600;
+  font-family:'Sora',sans-serif;transition:all 0.2s;
+}
+.btn-nav.outline{border:1px solid var(--border2);background:transparent;color:var(--text)}
+.btn-nav.outline:hover{border-color:var(--border3);background:var(--glass)}
+.btn-nav.filled{border:none;background:var(--grad1);color:#fff;box-shadow:0 2px 16px rgba(167,139,250,0.3)}
+.btn-nav.filled:hover{transform:translateY(-1px);box-shadow:0 4px 24px rgba(167,139,250,0.45)}
+.nav-hamburger{display:none;flex-direction:column;gap:4px;padding:8px;cursor:pointer}
+.nav-hamburger span{width:22px;height:2px;background:var(--text2);border-radius:2px;transition:all 0.3s}
+
+/* ===================== MAIN SECTIONS ===================== */
+main{position:relative;z-index:1}
+
+/* HERO */
+.hero{
+  min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  padding:120px 24px 80px;text-align:center;position:relative;overflow:hidden;
+}
+.hero-bg{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+.hero-orb{position:absolute;border-radius:50%;filter:blur(100px);opacity:0.2}
+.hero-orb:nth-child(1){width:700px;height:700px;background:radial-gradient(circle,#a78bfa,transparent);top:-200px;left:50%;transform:translateX(-50%)}
+.hero-orb:nth-child(2){width:400px;height:400px;background:radial-gradient(circle,#f472b6,transparent);bottom:-100px;left:-100px}
+.hero-orb:nth-child(3){width:350px;height:350px;background:radial-gradient(circle,#2dd4bf,transparent);bottom:-100px;right:-100px}
+.hero-grid{
+  position:absolute;inset:0;
+  background-image:linear-gradient(var(--border) 1px,transparent 1px),linear-gradient(90deg,var(--border) 1px,transparent 1px);
+  background-size:60px 60px;
+  mask-image:radial-gradient(ellipse 80% 60% at 50% 0%,black 40%,transparent 100%);
+}
+
+.hero-badge{
+  display:inline-flex;align-items:center;gap:8px;
+  background:var(--glow);border:1px solid rgba(167,139,250,0.3);
+  border-radius:20px;padding:6px 16px;
+  font-size:13px;color:var(--accent);font-weight:500;
+  margin-bottom:24px;animation:fadeSlideUp 0.6s ease both;
+}
+.hero-badge .dot{width:6px;height:6px;background:var(--accent);border-radius:50%;animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:0.3}}
+.hero-h1{
+  font-size:clamp(40px,8vw,88px);font-weight:800;line-height:1.05;
+  margin-bottom:20px;
+  animation:fadeSlideUp 0.6s 0.1s ease both;
+}
+.hero-h1 .line1{display:block}
+.hero-h1 .grad{background:var(--grad1);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.hero-p{
+  font-size:clamp(16px,2.5vw,20px);color:var(--text2);line-height:1.65;
+  max-width:560px;margin:0 auto 40px;
+  animation:fadeSlideUp 0.6s 0.2s ease both;
+}
+.hero-cta{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;animation:fadeSlideUp 0.6s 0.3s ease both}
+.hero-stats{
+  display:flex;gap:40px;justify-content:center;flex-wrap:wrap;
+  margin-top:60px;animation:fadeSlideUp 0.6s 0.4s ease both;
+}
+.hero-stat .num{font-family:'Sora',sans-serif;font-size:28px;font-weight:700;color:var(--text);background:var(--grad1);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.hero-stat .label{font-size:13px;color:var(--text3);margin-top:2px}
+
+/* FLOATING APP PREVIEW */
+.hero-preview{
+  margin-top:64px;position:relative;
+  animation:fadeSlideUp 0.8s 0.5s ease both;
+}
+.preview-glow{
+  position:absolute;inset:-40px;
+  background:radial-gradient(ellipse at 50% 50%,rgba(167,139,250,0.15),transparent 70%);
+  pointer-events:none;
+}
+.app-window{
+  width:min(860px,100%);margin:0 auto;
+  background:var(--card);
+  border:1px solid var(--border2);
+  border-radius:20px;overflow:hidden;
+  box-shadow:0 40px 120px rgba(0,0,0,0.6),0 0 0 1px var(--border);
+}
+.app-titlebar{
+  height:38px;background:var(--bg3);border-bottom:1px solid var(--border);
+  display:flex;align-items:center;padding:0 16px;gap:8px;
+}
+.titlebar-dot{width:12px;height:12px;border-radius:50%}
+.titlebar-dot.red{background:#ff5f57}
+.titlebar-dot.yellow{background:#ffc02c}
+.titlebar-dot.green{background:#28c840}
+.titlebar-url{
+  flex:1;height:22px;background:var(--bg2);border-radius:6px;
+  margin:0 16px;display:flex;align-items:center;padding:0 10px;
+  font-size:11px;color:var(--text3);gap:5px;
+}
+.app-body{display:flex;height:440px}
+/* sidebar */
+.app-sidebar{width:62px;background:var(--bg2);border-right:1px solid var(--border);display:flex;flex-direction:column;align-items:center;padding:12px 0;gap:6px}
+.app-nav-item{width:40px;height:40px;border-radius:11px;display:flex;align-items:center;justify-content:center;font-size:18px;cursor:pointer;transition:all 0.2s;color:var(--text3)}
+.app-nav-item:hover{background:var(--bg3);color:var(--text)}
+.app-nav-item.active{background:var(--glow);color:var(--accent)}
+/* main area */
+.app-main{flex:1;overflow:hidden;display:flex;flex-direction:column}
+.app-topbar{height:44px;border-bottom:1px solid var(--border);display:flex;align-items:center;padding:0 16px;gap:10px;flex-shrink:0}
+.app-search{flex:1;max-width:240px;height:28px;background:var(--bg3);border:1px solid var(--border);border-radius:8px;display:flex;align-items:center;padding:0 10px;gap:6px;font-size:11px;color:var(--text3)}
+.app-content{flex:1;overflow:hidden;padding:14px;display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}
+/* mini cards */
+.mini-card{background:var(--card2);border:1px solid var(--border);border-radius:12px;overflow:hidden;transition:all 0.2s}
+.mini-card:hover{border-color:var(--border2);transform:translateY(-2px)}
+.mini-banner{height:52px;display:flex;align-items:center;justify-content:center;font-size:22px}
+.mini-body{padding:8px 10px}
+.mini-name{font-family:'Sora',sans-serif;font-size:11px;font-weight:600;color:var(--text);margin-bottom:1px}
+.mini-meta{font-size:9px;color:var(--text3);margin-bottom:6px}
+.mini-btn{width:100%;height:22px;border-radius:6px;border:none;font-size:9px;font-weight:600;color:#fff;cursor:pointer}
+
+@keyframes fadeSlideUp{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:translateY(0)}}
+
+/* ===================== SECTIONS ===================== */
+section{padding:100px 24px;position:relative}
+.section-inner{max-width:1100px;margin:0 auto}
+.section-tag{
+  display:inline-flex;align-items:center;gap:6px;
+  background:var(--glow);border:1px solid rgba(167,139,250,0.25);
+  border-radius:20px;padding:5px 14px;font-size:12px;color:var(--accent);
+  font-weight:500;letter-spacing:0.04em;margin-bottom:16px;
+}
+.section-h{font-size:clamp(28px,5vw,48px);font-weight:700;line-height:1.2;margin-bottom:14px}
+.section-h .grad{background:var(--grad1);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.section-p{font-size:17px;color:var(--text2);line-height:1.65;max-width:520px}
+
+/* ===================== FEATURES ===================== */
+.features-grid{
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));
+  gap:16px;margin-top:60px;
+}
+.feature-card{
+  background:var(--card);border:1px solid var(--border);border-radius:20px;
+  padding:28px;transition:all 0.3s cubic-bezier(0.4,0,0.2,1);
+  position:relative;overflow:hidden;
+}
+.feature-card::before{
+  content:'';position:absolute;inset:0;
+  background:var(--grad1);opacity:0;
+  transition:opacity 0.3s;border-radius:20px;
+}
+.feature-card:hover{border-color:var(--border2);transform:translateY(-4px);box-shadow:0 20px 60px rgba(0,0,0,0.4)}
+.feature-card:hover::before{opacity:0.03}
+.feature-icon{
+  width:48px;height:48px;border-radius:14px;
+  background:var(--glow);border:1px solid rgba(167,139,250,0.2);
+  display:flex;align-items:center;justify-content:center;
+  font-size:22px;margin-bottom:18px;position:relative;z-index:1;
+}
+.feature-h{font-family:'Sora',sans-serif;font-size:17px;font-weight:600;color:var(--text);margin-bottom:8px;position:relative;z-index:1}
+.feature-p{font-size:14px;color:var(--text2);line-height:1.6;position:relative;z-index:1}
+.feature-card.featured{
+  background:linear-gradient(135deg,rgba(167,139,250,0.1),rgba(244,114,182,0.06));
+  border-color:rgba(167,139,250,0.3);
+  grid-column:span 2;
+}
+@media(max-width:768px){.feature-card.featured{grid-column:span 1}}
+
+/* ===================== HOW IT WORKS ===================== */
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:0;margin-top:60px;position:relative}
+.steps::before{
+  content:'';position:absolute;top:32px;left:10%;right:10%;height:1px;
+  background:linear-gradient(90deg,transparent,var(--border2),var(--border2),transparent);
+}
+.step{text-align:center;padding:0 20px;position:relative}
+.step-num{
+  width:64px;height:64px;border-radius:50%;
+  background:var(--card);border:1px solid var(--border2);
+  display:inline-flex;align-items:center;justify-content:center;
+  font-family:'Sora',sans-serif;font-size:20px;font-weight:700;
+  color:var(--accent);margin-bottom:20px;position:relative;z-index:1;
+  box-shadow:0 0 0 8px var(--bg);
+}
+.step-h{font-family:'Sora',sans-serif;font-size:16px;font-weight:600;margin-bottom:8px}
+.step-p{font-size:13px;color:var(--text2);line-height:1.6}
+
+/* ===================== COLLEGES MARQUEE ===================== */
+.colleges-section{padding:60px 0;overflow:hidden}
+.marquee-label{text-align:center;font-size:13px;color:var(--text3);margin-bottom:24px;letter-spacing:0.08em;text-transform:uppercase}
+.marquee-track{display:flex;gap:16px;animation:marquee 25s linear infinite;width:max-content}
+.marquee-track:hover{animation-play-state:paused}
+.marquee-wrap{overflow:hidden;-webkit-mask:linear-gradient(90deg,transparent,black 10%,black 90%,transparent);mask:linear-gradient(90deg,transparent,black 10%,black 90%,transparent)}
+.college-pill{
+  display:flex;align-items:center;gap:8px;
+  background:var(--card);border:1px solid var(--border);border-radius:20px;
+  padding:10px 18px;white-space:nowrap;transition:all 0.2s;
+}
+.college-pill:hover{border-color:var(--border2);background:var(--card2)}
+.college-emoji{font-size:16px}
+.college-name{font-size:14px;font-weight:500;color:var(--text2)}
+.college-count{font-size:12px;color:var(--text3)}
+@keyframes marquee{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
+/* ===================== SOCIAL PROOF ===================== */
+.testimonials-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px;margin-top:60px}
+.testimonial{background:var(--card);border:1px solid var(--border);border-radius:20px;padding:24px;transition:all 0.3s}
+.testimonial:hover{border-color:var(--border2);transform:translateY(-3px)}
+.test-stars{color:var(--amber);font-size:14px;margin-bottom:12px;letter-spacing:2px}
+.test-text{font-size:14px;color:var(--text2);line-height:1.65;margin-bottom:16px;font-style:italic}
+.test-author{display:flex;align-items:center;gap:10px}
+.test-av{width:38px;height:38px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:16px;flex-shrink:0}
+.test-name{font-size:13px;font-weight:600;color:var(--text)}
+.test-info{font-size:11px;color:var(--text3)}
+
+/* ===================== PRICING ===================== */
+.pricing-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px;margin-top:60px}
+.pricing-card{
+  background:var(--card);border:1px solid var(--border);border-radius:24px;
+  padding:32px;transition:all 0.3s;position:relative;overflow:hidden;
+}
+.pricing-card.popular{
+  background:linear-gradient(135deg,rgba(167,139,250,0.12),rgba(244,114,182,0.06));
+  border-color:rgba(167,139,250,0.4);
+  box-shadow:0 0 60px rgba(167,139,250,0.1);
+}
+.popular-badge{
+  position:absolute;top:20px;right:20px;
+  background:var(--grad1);color:#fff;font-size:11px;font-weight:600;
+  padding:4px 12px;border-radius:20px;font-family:'Sora',sans-serif;
+}
+.price-label{font-size:13px;color:var(--text3);margin-bottom:12px;text-transform:uppercase;letter-spacing:0.06em}
+.price-num{font-family:'Sora',sans-serif;font-size:42px;font-weight:700;color:var(--text);margin-bottom:4px}
+.price-num sup{font-size:20px;vertical-align:top;margin-top:10px;display:inline-block}
+.price-per{font-size:13px;color:var(--text3)}
+.price-divider{height:1px;background:var(--border);margin:20px 0}
+.price-features{list-style:none;display:flex;flex-direction:column;gap:10px;margin-bottom:28px}
+.price-features li{display:flex;align-items:center;gap:8px;font-size:14px;color:var(--text2)}
+.price-features li .check{color:var(--green);font-size:12px;flex-shrink:0}
+.price-features li .cross{color:var(--text3);font-size:12px;flex-shrink:0}
+.price-btn{width:100%;padding:13px;border-radius:12px;font-size:14px;font-weight:600;font-family:'Sora',sans-serif;transition:all 0.2s}
+.price-btn.outline{border:1px solid var(--border2);background:transparent;color:var(--text)}
+.price-btn.outline:hover{border-color:var(--accent);color:var(--accent)}
+.price-btn.solid{border:none;background:var(--grad1);color:#fff;box-shadow:0 4px 20px rgba(167,139,250,0.35)}
+.price-btn.solid:hover{transform:translateY(-2px);box-shadow:0 8px 32px rgba(167,139,250,0.5)}
+
+/* ===================== SIGNUP SECTION ===================== */
+.signup-section{
+  padding:80px 24px;position:relative;overflow:hidden;
+}
+.signup-glow{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:600px;height:400px;background:radial-gradient(ellipse,rgba(167,139,250,0.1),transparent 70%);pointer-events:none}
+.signup-inner{
+  max-width:520px;margin:0 auto;
+  background:var(--card);border:1px solid var(--border2);
+  border-radius:28px;padding:40px;
+  box-shadow:0 40px 100px rgba(0,0,0,0.4);
+  position:relative;z-index:1;
+}
+.signup-header{text-align:center;margin-bottom:28px}
+.signup-logo{
+  width:56px;height:56px;border-radius:16px;
+  background:var(--grad1);display:inline-flex;align-items:center;justify-content:center;
+  font-size:24px;font-weight:800;font-family:'Sora',sans-serif;color:#fff;
+  margin-bottom:14px;box-shadow:0 0 40px rgba(167,139,250,0.4);
+}
+.signup-h{font-size:24px;font-weight:700;color:var(--text);margin-bottom:6px}
+.signup-sub{font-size:14px;color:var(--text3)}
+
+.oauth-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-bottom:20px}
+.oauth-btn{
+  height:42px;border-radius:11px;border:1px solid var(--border2);
+  background:var(--glass);backdrop-filter:blur(20px);
+  color:var(--text2);font-size:13px;font-weight:500;
+  display:flex;align-items:center;justify-content:center;gap:7px;
+  transition:all 0.2s;
+}
+.oauth-btn:hover{border-color:var(--border3);background:var(--glass2);color:var(--text)}
+
+.divider-line{display:flex;align-items:center;gap:12px;margin:16px 0;color:var(--text3);font-size:12px}
+.divider-line::before,.divider-line::after{content:'';flex:1;height:1px;background:var(--border)}
+
+.form-group{margin-bottom:14px}
+.form-label{display:block;font-size:13px;font-weight:500;color:var(--text2);margin-bottom:6px}
+.form-input{
+  width:100%;height:44px;background:var(--bg3);border:1px solid var(--border);
+  border-radius:11px;padding:0 14px;font-size:14px;color:var(--text);
+  outline:none;transition:all 0.2s;
+}
+.form-input:focus{border-color:var(--accent);box-shadow:0 0 0 3px rgba(167,139,250,0.12)}
+.form-input::placeholder{color:var(--text3)}
+.form-select{
+  width:100%;height:44px;background:var(--bg3);border:1px solid var(--border);
+  border-radius:11px;padding:0 14px;font-size:14px;color:var(--text);
+  outline:none;transition:all 0.2s;appearance:none;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%2355557a' stroke-width='2'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat:no-repeat;background-position:right 14px center;
+}
+.form-select:focus{border-color:var(--accent);box-shadow:0 0 0 3px rgba(167,139,250,0.12)}
+.form-select option{background:var(--bg3)}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.form-tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.form-tag{
+  padding:5px 12px;border-radius:8px;font-size:12px;
+  border:1px solid var(--border);background:var(--bg3);color:var(--text2);
+  cursor:pointer;transition:all 0.2s;
+}
+.form-tag:hover,.form-tag.selected{background:var(--glow);border-color:rgba(167,139,250,0.3);color:var(--accent)}
+.submit-btn{
+  width:100%;height:48px;border-radius:13px;border:none;
+  background:var(--grad1);color:#fff;font-size:15px;font-weight:700;
+  font-family:'Sora',sans-serif;margin-top:8px;
+  box-shadow:0 4px 20px rgba(167,139,250,0.35);
+  transition:all 0.3s cubic-bezier(0.34,1.56,0.64,1);
+}
+.submit-btn:hover{transform:translateY(-2px) scale(1.01);box-shadow:0 8px 40px rgba(167,139,250,0.5)}
+.submit-btn:active{transform:scale(0.99)}
+.form-terms{font-size:12px;color:var(--text3);text-align:center;margin-top:14px;line-height:1.6}
+.form-terms a{color:var(--accent)}
+
+/* ===================== APP FEATURES SHOWCASE ===================== */
+.showcase{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center;margin-top:60px}
+.showcase:nth-child(even) .showcase-visual{order:-1}
+@media(max-width:768px){.showcase{grid-template-columns:1fr;gap:40px}.showcase:nth-child(even) .showcase-visual{order:0}}
+.showcase-text .section-tag{margin-bottom:12px}
+.showcase-text h3{font-size:clamp(22px,4vw,34px);font-weight:700;margin-bottom:14px;line-height:1.3}
+.showcase-text p{font-size:15px;color:var(--text2);line-height:1.7;margin-bottom:20px}
+.showcase-list{list-style:none;display:flex;flex-direction:column;gap:8px}
+.showcase-list li{display:flex;align-items:center;gap:8px;font-size:14px;color:var(--text2)}
+.showcase-list li::before{content:'✦';color:var(--accent);font-size:10px;flex-shrink:0}
+.showcase-visual{position:relative}
+.showcase-card{
+  background:var(--card);border:1px solid var(--border2);border-radius:24px;
+  padding:24px;box-shadow:0 20px 60px rgba(0,0,0,0.4);
+  transition:transform 0.3s;
+}
+.showcase-card:hover{transform:translateY(-6px) rotate(1deg)}
+/* Chat preview */
+.chat-preview{display:flex;flex-direction:column;gap:10px}
+.chat-msg{display:flex;gap:8px;align-items:flex-end}
+.chat-msg.mine{flex-direction:row-reverse}
+.chat-av{width:30px;height:30px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:12px;flex-shrink:0}
+.chat-bubble{padding:10px 14px;border-radius:14px;font-size:13px;line-height:1.5;max-width:72%}
+.chat-bubble.theirs{background:var(--card2);color:var(--text);border:1px solid var(--border)}
+.chat-bubble.mine-bubble{background:var(--grad1);color:#fff}
+.chat-time{font-size:10px;color:var(--text3);margin-bottom:2px;padding:0 4px}
+/* Profile preview */
+.profile-preview{text-align:center}
+.prof-banner{height:80px;border-radius:12px;background:linear-gradient(135deg,rgba(167,139,250,0.3),rgba(244,114,182,0.2));margin-bottom:-30px;position:relative}
+.prof-avatar{width:60px;height:60px;border-radius:50%;background:var(--grad1);border:3px solid var(--card);display:inline-flex;align-items:center;justify-content:center;font-size:24px;position:relative;z-index:1}
+.prof-name{font-family:'Sora',sans-serif;font-size:16px;font-weight:700;margin-top:8px}
+.prof-meta{font-size:12px;color:var(--text3);margin-bottom:12px}
+.prof-chips{display:flex;flex-wrap:wrap;gap:5px;justify-content:center;margin-bottom:12px}
+.prof-chip{font-size:10px;padding:3px 9px;border-radius:6px;background:var(--bg3);border:1px solid var(--border);color:var(--text2)}
+.prof-stats{display:flex;gap:20px;justify-content:center;margin-bottom:14px}
+.prof-stat .n{font-family:'Sora',sans-serif;font-size:16px;font-weight:700;color:var(--text)}
+.prof-stat .l{font-size:10px;color:var(--text3)}
+.prof-actions{display:flex;gap:8px;justify-content:center}
+.prof-btn{padding:7px 18px;border-radius:9px;font-size:12px;font-weight:600;font-family:'Sora',sans-serif;transition:all 0.2s}
+.prof-btn.follow{border:none;background:var(--grad1);color:#fff}
+.prof-btn.msg{border:1px solid var(--border2);background:transparent;color:var(--text2)}
+/* Match preview */
+.match-preview-card{border-radius:16px;background:linear-gradient(180deg,var(--bg3),var(--card2));border:1px solid var(--border);overflow:hidden}
+.match-preview-img{height:160px;display:flex;align-items:center;justify-content:center;font-size:56px;background:linear-gradient(135deg,rgba(167,139,250,0.15),rgba(244,114,182,0.1))}
+.match-preview-info{padding:12px;display:flex;justify-content:space-between;align-items:center}
+.match-preview-btns{display:flex;gap:10px;justify-content:center;margin-top:12px}
+.match-btn2{width:50px;height:50px;border-radius:50%;border:2px solid;display:flex;align-items:center;justify-content:center;font-size:20px;transition:all 0.2s}
+.match-btn2:hover{transform:scale(1.12)}
+.match-btn2.pass{border-color:var(--red);color:var(--red);background:rgba(248,113,113,0.08)}
+.match-btn2.like{border-color:var(--green);color:var(--green);background:rgba(52,211,153,0.08)}
+
+/* ===================== FAQ ===================== */
+.faq-list{margin-top:48px;display:flex;flex-direction:column;gap:10px;max-width:720px;margin-left:auto;margin-right:auto}
+.faq-item{background:var(--card);border:1px solid var(--border);border-radius:16px;overflow:hidden;transition:border-color 0.2s}
+.faq-item:hover{border-color:var(--border2)}
+.faq-q{
+  padding:18px 20px;display:flex;justify-content:space-between;align-items:center;
+  cursor:pointer;font-size:15px;font-weight:500;color:var(--text);gap:12px;
+}
+.faq-arrow{color:var(--text3);transition:transform 0.3s;font-size:18px;flex-shrink:0}
+.faq-item.open .faq-arrow{transform:rotate(180deg);color:var(--accent)}
+.faq-a{
+  height:0;overflow:hidden;transition:height 0.3s cubic-bezier(0.4,0,0.2,1);
+  font-size:14px;color:var(--text2);line-height:1.7;
+}
+.faq-a-inner{padding:0 20px 18px}
+
+/* ===================== FOOTER ===================== */
+footer{
+  background:var(--bg2);border-top:1px solid var(--border);
+  padding:60px 24px 28px;
+}
+.footer-inner{max-width:1100px;margin:0 auto}
+.footer-top{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:48px;margin-bottom:48px}
+.footer-brand .logo-row{display:flex;align-items:center;gap:10px;margin-bottom:14px}
+.footer-brand .logo-icon{width:36px;height:36px;border-radius:10px;background:var(--grad1);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:16px;color:#fff}
+.footer-brand .logo-name{font-family:'Sora',sans-serif;font-size:18px;font-weight:700}
+.footer-brand p{font-size:14px;color:var(--text3);line-height:1.6;max-width:260px;margin-bottom:20px}
+.footer-socials{display:flex;gap:8px}
+.social-btn{
+  width:36px;height:36px;border-radius:10px;border:1px solid var(--border2);
+  background:var(--glass);display:flex;align-items:center;justify-content:center;
+  font-size:15px;transition:all 0.2s;
+}
+.social-btn:hover{border-color:var(--border3);background:var(--glass2);transform:translateY(-2px)}
+.footer-col h4{font-family:'Sora',sans-serif;font-size:13px;font-weight:600;color:var(--text2);margin-bottom:14px;letter-spacing:0.04em}
+.footer-col ul{list-style:none;display:flex;flex-direction:column;gap:9px}
+.footer-col ul li a{font-size:14px;color:var(--text3);transition:color 0.2s}
+.footer-col ul li a:hover{color:var(--text)}
+.footer-bottom{
+  padding-top:24px;border-top:1px solid var(--border);
+  display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;
+}
+.footer-bottom p{font-size:13px;color:var(--text3)}
+.footer-bottom-links{display:flex;gap:16px}
+.footer-bottom-links a{font-size:13px;color:var(--text3);transition:color 0.2s}
+.footer-bottom-links a:hover{color:var(--text2)}
+
+/* ===================== TOAST NOTIFICATION ===================== */
+#toast{
+  position:fixed;bottom:24px;right:24px;z-index:1000;
+  background:var(--card);border:1px solid var(--border2);
+  border-radius:16px;padding:14px 18px;
+  display:flex;gap:12px;align-items:center;
+  min-width:280px;max-width:360px;
+  box-shadow:0 20px 60px rgba(0,0,0,0.5);
+  transform:translateY(100px);opacity:0;
+  transition:all 0.4s cubic-bezier(0.34,1.56,0.64,1);
+  pointer-events:none;
+}
+#toast.show{transform:translateY(0);opacity:1;pointer-events:auto}
+.toast-icon{width:40px;height:40px;border-radius:11px;background:var(--glow);display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0}
+.toast-body .t1{font-family:'Sora',sans-serif;font-size:13px;font-weight:600;color:var(--text)}
+.toast-body .t2{font-size:12px;color:var(--text3);margin-top:2px}
+#toast-close{margin-left:auto;width:24px;height:24px;border-radius:6px;border:none;background:transparent;color:var(--text3);cursor:pointer;font-size:16px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+#toast-close:hover{background:var(--bg3);color:var(--text)}
+
+/* ===================== DYNAMIC ISLAND NOTIFICATION ===================== */
+.dynamic-island{
+  position:fixed;top:16px;left:50%;transform:translateX(-50%) scaleX(0.4);
+  background:#000;border-radius:20px;
+  padding:10px 20px;z-index:200;
+  display:flex;align-items:center;gap:10px;
+  min-width:160px;max-width:320px;
+  opacity:0;transition:all 0.4s cubic-bezier(0.34,1.56,0.64,1);
+  pointer-events:none;
+}
+.dynamic-island.show{opacity:1;transform:translateX(-50%) scaleX(1)}
+.di-icon{font-size:16px}
+.di-text{font-size:12px;font-weight:600;color:#fff;font-family:'Sora',sans-serif;white-space:nowrap}
+
+/* ===================== RESPONSIVE ===================== */
+@media(max-width:768px){
+  .nav-links,.nav-actions .btn-nav.outline{display:none}
+  .nav-hamburger{display:flex}
+  .footer-top{grid-template-columns:1fr 1fr}
+  .footer-top .footer-brand{grid-column:span 2}
+  .form-row{grid-template-columns:1fr}
+  .oauth-grid{grid-template-columns:1fr}
+  .app-content{grid-template-columns:1fr 1fr}
+  .hero-stats{gap:24px}
+  .steps::before{display:none}
+}
+@media(max-width:480px){
+  .footer-top{grid-template-columns:1fr}
+  .footer-top .footer-brand{grid-column:span 1}
+  .app-body{height:300px}
+  .app-content{grid-template-columns:1fr}
+  .hero-cta{flex-direction:column;align-items:center}
+}
+
+/* ===================== SCROLL ANIMATIONS ===================== */
+.animate-on-scroll{opacity:0;transform:translateY(30px);transition:opacity 0.6s cubic-bezier(0.4,0,0.2,1),transform 0.6s cubic-bezier(0.4,0,0.2,1)}
+.animate-on-scroll.visible{opacity:1;transform:translateY(0)}
+.delay-1{transition-delay:0.1s}
+.delay-2{transition-delay:0.2s}
+.delay-3{transition-delay:0.3s}
+.delay-4{transition-delay:0.4s}
+.delay-5{transition-delay:0.5s}
+
+/* ===================== MOBILE NAV MENU ===================== */
+.mobile-menu{
+  position:fixed;inset:0;z-index:98;
+  background:rgba(6,6,15,0.95);backdrop-filter:blur(30px);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;
+  opacity:0;pointer-events:none;transition:opacity 0.3s;
+}
+.mobile-menu.open{opacity:1;pointer-events:auto}
+.mobile-menu a{font-size:20px;font-weight:600;font-family:'Sora',sans-serif;color:var(--text2);padding:14px 32px;border-radius:14px;transition:all 0.2s;width:240px;text-align:center}
+.mobile-menu a:hover{background:var(--glass);color:var(--text)}
+
+/* ===================== ONLINE INDICATOR ===================== */
+.online-pulse{display:inline-flex;align-items:center;gap:6px;font-size:12px;color:var(--green)}
+.online-pulse::before{content:'';width:6px;height:6px;border-radius:50%;background:var(--green);animation:pulse 2s infinite}
+
+/* ===================== MISC ===================== */
+.text-center{text-align:center}
+.mt-4{margin-top:16px}
+.mt-6{margin-top:24px}
+.highlight{color:var(--accent)}
+.divider-section{height:1px;background:linear-gradient(90deg,transparent,var(--border2),transparent);margin:0}
+</style>
+</head>
+<body>
+
+<!-- ONBOARDING SPLASH -->
+<div id="onboard">
+  <div class="ob-bg">
+    <div class="ob-orb"></div>
+    <div class="ob-orb"></div>
+    <div class="ob-orb"></div>
+  </div>
+  <div class="ob-content">
+    <div class="ob-logo">G</div>
+    <div class="ob-tag"><div class="dot"></div> Now available in India</div>
+    <h1 class="ob-title">Welcome to<br>Genz-Collabs</h1>
+    <p class="ob-sub">The exclusive social platform where campus connections are made. Discover, vibe, and collaborate with students across top colleges.</p>
+    <div class="ob-actions">
+      <button class="btn-primary" onclick="enterApp()">Enter the Platform →</button>
+      <button class="btn-ghost" onclick="enterApp()">Explore Features</button>
+    </div>
+    <div class="ob-trust">
+      <div class="ob-avatars">
+        <div class="ob-av">👩</div>
+        <div class="ob-av" style="background:linear-gradient(135deg,#2dd4bf,#818cf8)">🧑</div>
+        <div class="ob-av" style="background:linear-gradient(135deg,#fbbf24,#f472b6)">👩</div>
+        <div class="ob-av" style="background:linear-gradient(135deg,#4ade80,#2dd4bf)">🧑</div>
+        <div class="ob-av" style="background:linear-gradient(135deg,#f87171,#fbbf24)">👩</div>
+      </div>
+      <div class="ob-trust-text">Joined by <strong>50,000+</strong> students across India</div>
+    </div>
+  </div>
+</div>
+
+<!-- DYNAMIC ISLAND -->
+<div class="dynamic-island" id="dynamicIsland">
+  <span class="di-icon" id="di-icon">💜</span>
+  <span class="di-text" id="di-text">New match found!</span>
+</div>
+
+<!-- TOAST -->
+<div id="toast">
+  <div class="toast-icon" id="toast-icon">🎉</div>
+  <div class="toast-body">
+    <div class="t1" id="toast-t1">Welcome!</div>
+    <div class="t2" id="toast-t2">Let's get you connected.</div>
+  </div>
+  <button id="toast-close" onclick="hideToast()">✕</button>
+</div>
+
+<!-- MOBILE MENU -->
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#features" onclick="closeMobileMenu()">Features</a>
+  <a href="#how" onclick="closeMobileMenu()">How It Works</a>
+  <a href="#colleges" onclick="closeMobileMenu()">Colleges</a>
+  <a href="#pricing" onclick="closeMobileMenu()">Pricing</a>
+  <a href="#signup" onclick="closeMobileMenu()">Sign Up</a>
+</div>
+
+<!-- NAVBAR -->
+<nav class="navbar" id="navbar">
+  <a href="#" class="nav-logo">
+    <div class="nav-logo-icon">G</div>
+    Genz-Collabs
+  </a>
+  <div class="nav-links">
+    <a href="#features" class="nav-link">Features</a>
+    <a href="#how" class="nav-link">How It Works</a>
+    <a href="#colleges" class="nav-link">Colleges</a>
+    <a href="#pricing" class="nav-link">Pricing</a>
+    <a href="#faq" class="nav-link">FAQ</a>
+  </div>
+  <div class="nav-actions">
+    <button class="btn-nav outline" onclick="showToast('👋','Welcome back!','Redirecting to login...')">Log In</button>
+    <button class="btn-nav filled" onclick="scrollToSignup()">Join Now →</button>
+  </div>
+  <div class="nav-hamburger" id="hamburger" onclick="toggleMobileMenu()">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+
+<!-- MAIN CONTENT -->
+<main>
+
+  <!-- HERO -->
+  <section class="hero" id="home">
+    <div class="hero-bg">
+      <div class="hero-orb"></div>
+      <div class="hero-orb"></div>
+      <div class="hero-orb"></div>
+      <div class="hero-grid"></div>
+    </div>
+    <div class="hero-badge"><div class="dot"></div>Exclusive to College Students</div>
+    <h1 class="hero-h1">
+      <span class="line1">Connect Beyond</span>
+      <span class="grad">Your Campus</span>
+    </h1>
+    <p class="hero-p">The premium inter-college social network where India's brightest students discover, collab, and vibe. AI-matched connections, real-time chat, and a community built just for you.</p>
+    <div class="hero-cta">
+      <button class="btn-primary" style="font-size:16px;padding:16px 36px" onclick="scrollToSignup()">Create Your Profile →</button>
+      <button class="btn-ghost" style="font-size:16px;padding:16px 36px" onclick="showToast('📹','Demo','Coming soon — watching your inbox!')">Watch Demo ▶</button>
+    </div>
+    <div class="hero-stats">
+      <div class="hero-stat"><div class="num">50K+</div><div class="label">Students joined</div></div>
+      <div class="hero-stat"><div class="num">120+</div><div class="label">Colleges connected</div></div>
+      <div class="hero-stat"><div class="num">98%</div><div class="label">Match satisfaction</div></div>
+      <div class="hero-stat"><div class="num">4.9★</div><div class="label">Average rating</div></div>
+    </div>
+    <!-- App Preview -->
+    <div class="hero-preview">
+      <div class="preview-glow"></div>
+      <div class="app-window">
+        <div class="app-titlebar">
+          <div class="titlebar-dot red"></div>
+          <div class="titlebar-dot yellow"></div>
+          <div class="titlebar-dot green"></div>
+          <div class="titlebar-url">🔒 genz-collabs.app/explore</div>
+        </div>
+        <div class="app-body">
+          <div class="app-sidebar">
+            <div style="width:36px;height:36px;border-radius:10px;background:linear-gradient(135deg,#a78bfa,#f472b6);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:14px;color:#fff;margin-bottom:6px">G</div>
+            <div class="app-nav-item active" title="Explore">🔭</div>
+            <div class="app-nav-item" title="Feed">🏠</div>
+            <div class="app-nav-item" title="Discover">💫</div>
+            <div class="app-nav-item" title="Messages">💬</div>
+            <div class="app-nav-item" title="Communities">🏛️</div>
+            <div style="flex:1"></div>
+            <div class="app-nav-item" title="Profile">👤</div>
+          </div>
+          <div class="app-main">
+            <div class="app-topbar">
+              <div style="font-family:'Sora',sans-serif;font-size:13px;font-weight:600;color:var(--text)">Explore</div>
+              <div class="app-search">🔍 Search students, colleges...</div>
+              <div style="margin-left:auto;display:flex;gap:6px">
+                <div style="width:28px;height:28px;border-radius:8px;background:var(--bg3);border:1px solid var(--border);display:flex;align-items:center;justify-content:center;font-size:12px">🔔</div>
+                <div style="width:28px;height:28px;border-radius:50%;background:linear-gradient(135deg,#a78bfa,#f472b6);display:flex;align-items:center;justify-content:center;font-size:11px">👦</div>
+              </div>
+            </div>
+            <div class="app-content">
+              <div class="mini-card">
+                <div class="mini-banner" style="background:linear-gradient(135deg,rgba(167,139,250,0.2),rgba(244,114,182,0.1))">👩‍💻</div>
+                <div class="mini-body">
+                  <div class="mini-name">Priya S.</div>
+                  <div class="mini-meta">Chitkara · CSE 3rd</div>
+                  <button class="mini-btn" style="background:linear-gradient(135deg,#a78bfa,#f472b6)" onclick="showToast('💜','Following Priya!','She\'s been notified.')">Follow</button>
+                </div>
+              </div>
+              <div class="mini-card">
+                <div class="mini-banner" style="background:linear-gradient(135deg,rgba(45,212,191,0.2),rgba(129,140,248,0.1))">🧑‍🎨</div>
+                <div class="mini-body">
+                  <div class="mini-name">Rohan K.</div>
+                  <div class="mini-meta">Thapar · ECE 2nd</div>
+                  <button class="mini-btn" style="background:linear-gradient(135deg,#2dd4bf,#818cf8)" onclick="showToast('💜','Following Rohan!','He\'s been notified.')">Follow</button>
+                </div>
+              </div>
+              <div class="mini-card">
+                <div class="mini-banner" style="background:linear-gradient(135deg,rgba(251,191,36,0.2),rgba(248,113,113,0.1))">👩‍🔬</div>
+                <div class="mini-body">
+                  <div class="mini-name">Ananya M.</div>
+                  <div class="mini-meta">LPU · BCA 1st</div>
+                  <button class="mini-btn" style="background:linear-gradient(135deg,#fbbf24,#f87171)" onclick="showToast('💜','Following Ananya!','She\'s been notified.')">Follow</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider-section"></div>
+
+  <!-- COLLEGES MARQUEE -->
+  <section class="colleges-section" id="colleges">
+    <div class="marquee-label">Trusted by students at top colleges across India</div>
+    <div class="marquee-wrap">
+      <div class="marquee-track" id="marquee"></div>
+    </div>
+  </section>
+
+  <div class="divider-section"></div>
+
+  <!-- FEATURES -->
+  <section id="features">
+    <div class="section-inner">
+      <div class="text-center">
+        <div class="section-tag animate-on-scroll">✨ Feature-Rich Platform</div>
+        <h2 class="section-h animate-on-scroll delay-1">Everything you need to<br><span class="grad">thrive on campus</span></h2>
+        <p class="section-p animate-on-scroll delay-2" style="margin:0 auto">Built for the next generation of students — premium features that go way beyond any other student platform.</p>
+      </div>
+      <div class="features-grid">
+        <div class="feature-card featured animate-on-scroll">
+          <div class="feature-icon">🤖</div>
+          <div class="feature-h">AI-Powered Matchmaking</div>
+          <div class="feature-p">Our proprietary AI analyzes your interests, department, goals, and vibe to surface the most compatible connections. Interest similarity scoring, icebreaker generation, and fake profile detection — all running in real-time.</div>
+        </div>
+        <div class="feature-card animate-on-scroll delay-1">
+          <div class="feature-icon">💬</div>
+          <div class="feature-h">Real-Time Messaging</div>
+          <div class="feature-p">E2E encrypted chat with typing indicators, read receipts, reactions, voice messages, GIFs, file sharing, and threaded replies. Built on Socket.io for sub-50ms latency.</div>
+        </div>
+        <div class="feature-card animate-on-scroll delay-2">
+          <div class="feature-icon">📹</div>
+          <div class="feature-h">HD Video & Voice Calls</div>
+          <div class="feature-p">WebRTC-powered HD calls with screen sharing, noise suppression, group calls, and a floating mini-player. Never miss a study session or collab call.</div>
+        </div>
+        <div class="feature-card animate-on-scroll">
+          <div class="feature-icon">🎓</div>
+          <div class="feature-h">College-Based Communities</div>
+          <div class="feature-p">Join communities for your college, department, year, or interests. Event boards, confession threads, anonymous posts, and college-specific feeds.</div>
+        </div>
+        <div class="feature-card animate-on-scroll delay-1">
+          <div class="feature-icon">📖</div>
+          <div class="feature-h">Stories & Reels</div>
+          <div class="feature-p">Share 24-hour stories and short video reels. React with custom emoji, reply directly, and discover viral campus moments from across India.</div>
+        </div>
+        <div class="feature-card animate-on-scroll delay-2">
+          <div class="feature-icon">🔐</div>
+          <div class="feature-h">Privacy & Security First</div>
+          <div class="feature-p">End-to-end encryption, verified student badges, anti-spam AI, privacy controls down to the post level, and college email verification to keep the platform authentic.</div>
+        </div>
+        <div class="feature-card animate-on-scroll">
+          <div class="feature-icon">💫</div>
+          <div class="feature-h">Smart Discovery Feed</div>
+          <div class="feature-p">An algorithmic explore page that surfaces trending students, upcoming events, hot discussions, and mutual-interest connections from your campus and beyond.</div>
+        </div>
+        <div class="feature-card animate-on-scroll delay-1">
+          <div class="feature-icon">🎯</div>
+          <div class="feature-h">Collab Matching</div>
+          <div class="feature-p">Find project partners, study groups, startup co-founders, and creative collaborators. Tag your skills, share your portfolio, and get discovered.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- HOW IT WORKS -->
+  <section id="how" style="background:var(--bg2)">
+    <div class="section-inner">
+      <div class="text-center">
+        <div class="section-tag animate-on-scroll">🚀 Get Started</div>
+        <h2 class="section-h animate-on-scroll delay-1">Up and running in<br><span class="grad">under 3 minutes</span></h2>
+      </div>
+      <div class="steps">
+        <div class="step animate-on-scroll">
+          <div class="step-num">1</div>
+          <h3 class="step-h">Sign up with college email</h3>
+          <p class="step-p">Verify your student identity. We support OAuth with Google, Apple, and GitHub for instant access.</p>
+        </div>
+        <div class="step animate-on-scroll delay-1">
+          <div class="step-num">2</div>
+          <h3 class="step-h">Build your profile</h3>
+          <p class="step-p">Add your college, department, year, interests, and a short intro. Your verified badge gets activated automatically.</p>
+        </div>
+        <div class="step animate-on-scroll delay-2">
+          <div class="step-num">3</div>
+          <h3 class="step-h">Discover & connect</h3>
+          <p class="step-p">Our AI surfaces your best matches. Swipe, follow, or send a message — your campus circle starts here.</p>
+        </div>
+        <div class="step animate-on-scroll delay-3">
+          <div class="step-num">4</div>
+          <h3 class="step-h">Collaborate & grow</h3>
+          <p class="step-p">Join communities, attend events, work on projects together, and build relationships that last beyond graduation.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SHOWCASE: CHAT -->
+  <section>
+    <div class="section-inner">
+      <div class="showcase animate-on-scroll">
+        <div class="showcase-text">
+          <div class="section-tag">💬 Messaging</div>
+          <h3>Chat that feels <span class="grad">alive</span></h3>
+          <p>Real-time messaging with the richness of modern communication. Every feature you'd expect and a few you've never seen before on a student platform.</p>
+          <ul class="showcase-list">
+            <li>End-to-end encrypted conversations</li>
+            <li>Typing indicators & read receipts</li>
+            <li>Voice messages, GIFs, reactions</li>
+            <li>Message threading & pinning</li>
+            <li>HD voice & video calls built-in</li>
+          </ul>
+        </div>
+        <div class="showcase-visual">
+          <div class="showcase-card">
+            <div style="display:flex;align-items:center;gap:10px;margin-bottom:14px;padding-bottom:12px;border-bottom:1px solid var(--border)">
+              <div style="width:36px;height:36px;border-radius:50%;background:linear-gradient(135deg,#f472b6,#c084fc);display:flex;align-items:center;justify-content:center;font-size:15px">👩</div>
+              <div>
+                <div style="font-size:13px;font-weight:600;color:var(--text)">Priya Sharma</div>
+                <div class="online-pulse">Online now</div>
+              </div>
+              <div style="margin-left:auto;display:flex;gap:6px">
+                <button style="width:30px;height:30px;border-radius:8px;border:1px solid var(--border);background:transparent;color:var(--text2);cursor:pointer;font-size:13px" onclick="showToast('📞','Calling Priya...','HD Voice Call starting')">📞</button>
+                <button style="width:30px;height:30px;border-radius:8px;border:1px solid var(--border);background:transparent;color:var(--text2);cursor:pointer;font-size:13px" onclick="showToast('📹','Video Call','Connecting...')">📹</button>
+              </div>
+            </div>
+            <div class="chat-preview">
+              <div class="chat-msg">
+                <div class="chat-av" style="background:linear-gradient(135deg,#f472b6,#c084fc)">👩</div>
+                <div><div class="chat-bubble theirs">Hey! Saw your UI/UX post — super impressive 🎨</div><div class="chat-time">2:34 PM</div></div>
+              </div>
+              <div class="chat-msg mine">
+                <div><div class="chat-bubble mine-bubble">Thank you!! Working on a collab project, wanna join? 🚀</div><div class="chat-time" style="text-align:right">2:35 PM · ✓✓</div></div>
+              </div>
+              <div class="chat-msg">
+                <div class="chat-av" style="background:linear-gradient(135deg,#f472b6,#c084fc)">👩</div>
+                <div><div class="chat-bubble theirs">Absolutely yes!! Send me the brief ✨</div><div class="chat-time">2:36 PM</div></div>
+              </div>
+              <div style="display:flex;gap:6px;margin-top:4px">
+                <button style="flex:1;height:36px;border-radius:10px;border:1px solid var(--border);background:var(--bg3);color:var(--text3);font-size:12px;cursor:pointer" onclick="showToast('😊','Reaction sent!','Priya will love it')">React 😊</button>
+                <button style="flex:1;height:36px;border-radius:10px;border:none;background:linear-gradient(135deg,#a78bfa,#818cf8);color:#fff;font-size:12px;font-weight:600;cursor:pointer" onclick="showToast('📤','Message sent!','Delivered successfully ✓✓')">Reply ✦</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- SHOWCASE: PROFILE -->
+      <div class="showcase animate-on-scroll" style="margin-top:80px">
+        <div class="showcase-visual">
+          <div class="showcase-card">
+            <div class="profile-preview">
+              <div class="prof-banner"></div>
+              <div class="prof-avatar">👦</div>
+              <div class="prof-name">Arjun Mehta <span style="font-size:12px;background:linear-gradient(135deg,#a78bfa,#818cf8);-webkit-background-clip:text;-webkit-text-fill-color:transparent">✓</span></div>
+              <div class="prof-meta">@arjun.mehta · Chandigarh University · CSE 3rd Year</div>
+              <div class="prof-chips">
+                <div class="prof-chip">🎨 UI/UX</div>
+                <div class="prof-chip">⚛️ React</div>
+                <div class="prof-chip">🚀 Startups</div>
+                <div class="prof-chip">☕ Coffee</div>
+                <div class="prof-chip">🎵 Music</div>
+              </div>
+              <div class="prof-stats">
+                <div class="prof-stat"><div class="n">1.2k</div><div class="l">Followers</div></div>
+                <div class="prof-stat"><div class="n">342</div><div class="l">Following</div></div>
+                <div class="prof-stat"><div class="n">48</div><div class="l">Matches</div></div>
+              </div>
+              <div class="prof-actions">
+                <button class="prof-btn follow" onclick="showToast('💜','Following Arjun!','You\'re now connected')">+ Follow</button>
+                <button class="prof-btn msg" onclick="showToast('💬','Chat opened!','Say hi to Arjun')">Message</button>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="showcase-text">
+          <div class="section-tag">👤 Profiles</div>
+          <h3>Profiles that tell your <span class="grad">real story</span></h3>
+          <p>Beyond just a name and photo — your Genz-Collabs profile is a living portfolio of who you are as a student, creator, and human.</p>
+          <ul class="showcase-list">
+            <li>Verified student badge system</li>
+            <li>Relationship intent & collab goals</li>
+            <li>Image & video gallery</li>
+            <li>Short intro voice clip</li>
+            <li>AI compatibility score visible to matches</li>
+            <li>Privacy controls per section</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- SHOWCASE: MATCH -->
+      <div class="showcase animate-on-scroll" style="margin-top:80px">
+        <div class="showcase-text">
+          <div class="section-tag">💫 Discover</div>
+          <h3>Find your <span class="grad">perfect collab</span></h3>
+          <p>Swipe through AI-curated student cards. Like, super-like, or skip. When you both match — the magic begins. Whether it's friendship, collaboration, or something more.</p>
+          <ul class="showcase-list">
+            <li>AI-scored compatibility per card</li>
+            <li>Filter by college, department, year</li>
+            <li>Gender preference controls</li>
+            <li>Interest similarity highlighted</li>
+            <li>AI-generated icebreaker on match</li>
+          </ul>
+        </div>
+        <div class="showcase-visual">
+          <div class="showcase-card">
+            <div class="match-preview-card">
+              <div class="match-preview-img">👩‍🎤</div>
+              <div class="match-preview-info">
+                <div>
+                  <div style="font-family:'Sora',sans-serif;font-size:14px;font-weight:600;color:var(--text)">Sia Patel, 20</div>
+                  <div style="font-size:11px;color:var(--text3)">LPU · MBA · Ludhiana</div>
+                </div>
+                <div style="background:rgba(52,211,153,0.15);border:1px solid rgba(52,211,153,0.3);border-radius:8px;padding:3px 8px;font-size:11px;font-weight:600;color:var(--green)">94% match</div>
+              </div>
+            </div>
+            <div class="match-preview-btns">
+              <div class="match-btn2 pass" onclick="showToast('⏭️','Skipped','Looking for your next match...')">✕</div>
+              <div class="match-btn2 like" onclick="showToast('💜','It\'s a Match!','You and Sia both liked each other! 🎉')">♥</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TESTIMONIALS -->
+  <section style="background:var(--bg2)">
+    <div class="section-inner">
+      <div class="text-center">
+        <div class="section-tag animate-on-scroll">💬 Student Stories</div>
+        <h2 class="section-h animate-on-scroll delay-1">Loved by <span class="grad">real students</span></h2>
+      </div>
+      <div class="testimonials-grid">
+        <div class="testimonial animate-on-scroll">
+          <div class="test-stars">★★★★★</div>
+          <div class="test-text">"Met my startup co-founder on Genz-Collabs. We're from different colleges but the AI matched us based on our shared interest in fintech. Our app just crossed 10k downloads!"</div>
+          <div class="test-author">
+            <div class="test-av" style="background:linear-gradient(135deg,#a78bfa,#f472b6)">👦</div>
+            <div><div class="test-name">Arjun Mehta</div><div class="test-info">Chandigarh University · CSE</div></div>
+          </div>
+        </div>
+        <div class="testimonial animate-on-scroll delay-1">
+          <div class="test-stars">★★★★★</div>
+          <div class="test-text">"The design is insane, genuinely feels like an Apple product. Found my study partner for GATE prep and we now do daily video calls. Best platform for college students."</div>
+          <div class="test-author">
+            <div class="test-av" style="background:linear-gradient(135deg,#2dd4bf,#818cf8)">👩</div>
+            <div><div class="test-name">Priya Sharma</div><div class="test-info">Chitkara University · CSE</div></div>
+          </div>
+        </div>
+        <div class="testimonial animate-on-scroll delay-2">
+          <div class="test-stars">★★★★★</div>
+          <div class="test-text">"The communities feature is 🔥. Joined the 'Campus Designers' group and got freelance clients from 3 different colleges. This platform is actually changing how we network."</div>
+          <div class="test-author">
+            <div class="test-av" style="background:linear-gradient(135deg,#fbbf24,#f472b6)">👩</div>
+            <div><div class="test-name">Ananya Singh</div><div class="test-info">Thapar Institute · Design</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PRICING -->
+  <section id="pricing">
+    <div class="section-inner">
+      <div class="text-center">
+        <div class="section-tag animate-on-scroll">💎 Pricing</div>
+        <h2 class="section-h animate-on-scroll delay-1">Free to start,<br><span class="grad">premium to thrive</span></h2>
+        <p class="section-p text-center animate-on-scroll delay-2" style="margin:0 auto">Students deserve the best. That's why we keep the core experience completely free.</p>
+      </div>
+      <div class="pricing-grid">
+        <div class="pricing-card animate-on-scroll">
+          <div class="price-label">Free Forever</div>
+          <div class="price-num"><sup>₹</sup>0</div>
+          <div class="price-per">/ month · No credit card needed</div>
+          <div class="price-divider"></div>
+          <ul class="price-features">
+            <li><span class="check">✓</span> Create your student profile</li>
+            <li><span class="check">✓</span> 20 profile views/day</li>
+            <li><span class="check">✓</span> Basic messaging (10/day)</li>
+            <li><span class="check">✓</span> Join 3 communities</li>
+            <li><span class="check">✓</span> Stories & basic feed</li>
+            <li><span class="cross">✗</span> AI matchmaking</li>
+            <li><span class="cross">✗</span> Video calls</li>
+            <li><span class="cross">✗</span> Unlimited messages</li>
+          </ul>
+          <button class="price-btn outline" onclick="scrollToSignup()">Get Started Free</button>
+        </div>
+        <div class="pricing-card popular animate-on-scroll delay-1">
+          <div class="popular-badge">Most Popular</div>
+          <div class="price-label">Genz Pro</div>
+          <div class="price-num"><sup>₹</sup>99</div>
+          <div class="price-per">/ month · Cancel anytime</div>
+          <div class="price-divider"></div>
+          <ul class="price-features">
+            <li><span class="check">✓</span> Everything in Free</li>
+            <li><span class="check">✓</span> AI-powered matchmaking</li>
+            <li><span class="check">✓</span> Unlimited messaging</li>
+            <li><span class="check">✓</span> HD video & voice calls</li>
+            <li><span class="check">✓</span> Join unlimited communities</li>
+            <li><span class="check">✓</span> See who viewed your profile</li>
+            <li><span class="check">✓</span> Priority in explore feed</li>
+            <li><span class="check">✓</span> Verified Pro badge ⭐</li>
+          </ul>
+          <button class="price-btn solid" onclick="showToast('⭐','Genz Pro!','Starting your 7-day free trial...')">Start Free Trial →</button>
+        </div>
+        <div class="pricing-card animate-on-scroll delay-2">
+          <div class="price-label">Campus Elite</div>
+          <div class="price-num"><sup>₹</sup>199</div>
+          <div class="price-per">/ month · For serious networkers</div>
+          <div class="price-divider"></div>
+          <ul class="price-features">
+            <li><span class="check">✓</span> Everything in Pro</li>
+            <li><span class="check">✓</span> AI icebreaker generation</li>
+            <li><span class="check">✓</span> Group video calls (up to 20)</li>
+            <li><span class="check">✓</span> Advanced analytics dashboard</li>
+            <li><span class="check">✓</span> Custom profile themes</li>
+            <li><span class="check">✓</span> Early access to new features</li>
+            <li><span class="check">✓</span> Dedicated support</li>
+            <li><span class="check">✓</span> Elite verified badge 💎</li>
+          </ul>
+          <button class="price-btn outline" onclick="showToast('💎','Elite Plan!','Connecting you with our team...')">Get Elite Access</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SIGNUP -->
+  <section id="signup" class="signup-section">
+    <div class="signup-glow"></div>
+    <div class="signup-inner animate-on-scroll">
+      <div class="signup-header">
+        <div class="signup-logo">G</div>
+        <div class="signup-h">Join Genz-Collabs</div>
+        <div class="signup-sub">Your exclusive campus social world awaits 🎓</div>
+      </div>
+      <div class="oauth-grid">
+        <button class="oauth-btn" onclick="showToast('🔑','Google OAuth','Redirecting to Google...')">
+          <span>🔵</span> Google
+        </button>
+        <button class="oauth-btn" onclick="showToast('🔑','Apple Sign In','Redirecting to Apple...')">
+          <span>⬛</span> Apple
+        </button>
+        <button class="oauth-btn" onclick="showToast('🔑','GitHub OAuth','Redirecting to GitHub...')">
+          <span>🐙</span> GitHub
+        </button>
+      </div>
+      <div class="divider-line">or sign up with email</div>
+      <div class="form-row">
+        <div class="form-group">
+          <label class="form-label">First Name</label>
+          <input class="form-input" type="text" placeholder="Arjun">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Last Name</label>
+          <input class="form-input" type="text" placeholder="Mehta">
+        </div>
+      </div>
+      <div class="form-group">
+        <label class="form-label">College Email</label>
+        <input class="form-input" type="email" placeholder="you@chitkara.edu.in">
+      </div>
+      <div class="form-group">
+        <label class="form-label">College / University</label>
+        <select class="form-select" id="collegeSelect">
+          <option value="" disabled selected>Select your college</option>
+          <option>Chandigarh University</option>
+          <option>Chitkara University</option>
+          <option>Thapar Institute of Engineering</option>
+          <option>LPU (Lovely Professional University)</option>
+          <option>PEC Chandigarh</option>
+          <option>Panjab University</option>
+          <option>Amity University</option>
+          <option>SRM University</option>
+          <option>VIT Vellore</option>
+          <option>BITS Pilani</option>
+          <option>IIT Delhi</option>
+          <option>NIT Trichy</option>
+          <option>Other</option>
+        </select>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label class="form-label">Department</label>
+          <select class="form-select">
+            <option value="" disabled selected>Department</option>
+            <option>Computer Science (CSE)</option>
+            <option>Electronics (ECE)</option>
+            <option>Mechanical (ME)</option>
+            <option>Civil (CE)</option>
+            <option>MBA / Management</option>
+            <option>BCA / MCA</option>
+            <option>Design</option>
+            <option>Arts & Humanities</option>
+            <option>Science</option>
+            <option>Commerce</option>
+            <option>Other</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Year</label>
+          <select class="form-select">
+            <option value="" disabled selected>Year</option>
+            <option>1st Year</option>
+            <option>2nd Year</option>
+            <option>3rd Year</option>
+            <option>4th Year</option>
+            <option>5th Year</option>
+            <option>Postgraduate</option>
+          </select>
+        </div>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Interests (pick a few)</label>
+        <div class="form-tags" id="interestTags">
+          <div class="form-tag" onclick="toggleTag(this)">UI/UX Design</div>
+          <div class="form-tag" onclick="toggleTag(this)">Coding</div>
+          <div class="form-tag" onclick="toggleTag(this)">Startups</div>
+          <div class="form-tag" onclick="toggleTag(this)">Music</div>
+          <div class="form-tag" onclick="toggleTag(this)">Photography</div>
+          <div class="form-tag" onclick="toggleTag(this)">Gaming</div>
+          <div class="form-tag" onclick="toggleTag(this)">Fitness</div>
+          <div class="form-tag" onclick="toggleTag(this)">Dance</div>
+          <div class="form-tag" onclick="toggleTag(this)">Debate</div>
+          <div class="form-tag" onclick="toggleTag(this)">AI/ML</div>
+          <div class="form-tag" onclick="toggleTag(this)">Writing</div>
+          <div class="form-tag" onclick="toggleTag(this)">Art</div>
+        </div>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Password</label>
+        <input class="form-input" type="password" placeholder="Min. 8 characters">
+      </div>
+      <button class="submit-btn" onclick="handleSignup()">Create My Profile →</button>
+      <div class="form-terms">
+        By joining, you agree to our <a href="#">Terms of Service</a> and <a href="#">Privacy Policy</a>.<br>
+        Already have an account? <a href="#" onclick="showToast('👋','Welcome back!','Taking you to login...')">Sign in</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq" style="background:var(--bg2)">
+    <div class="section-inner">
+      <div class="text-center">
+        <div class="section-tag animate-on-scroll">❓ FAQ</div>
+        <h2 class="section-h animate-on-scroll delay-1">Questions? <span class="grad">We've got answers</span></h2>
+      </div>
+      <div class="faq-list">
+        <div class="faq-item animate-on-scroll">
+          <div class="faq-q" onclick="toggleFaq(this)">Is Genz-Collabs free to use? <span class="faq-arrow">⌄</span></div>
+          <div class="faq-a"><div class="faq-a-inner">Yes! The core platform is completely free — create a profile, browse students, join communities, and message up to 10 people per day. Upgrade to Pro for unlimited features including AI matchmaking and video calls.</div></div>
+        </div>
+        <div class="faq-item animate-on-scroll delay-1">
+          <div class="faq-q" onclick="toggleFaq(this)">How do you verify I'm actually a student? <span class="faq-arrow">⌄</span></div>
+          <div class="faq-a"><div class="faq-a-inner">We verify your student identity through your college email address (e.g., @chitkara.edu.in). Our AI also cross-references profile information to detect fake accounts. Only verified students get the blue checkmark badge.</div></div>
+        </div>
+        <div class="faq-item animate-on-scroll delay-2">
+          <div class="faq-q" onclick="toggleFaq(this)">Is my data private and secure? <span class="faq-arrow">⌄</span></div>
+          <div class="faq-a"><div class="faq-a-inner">Absolutely. All messages are end-to-end encrypted. We never sell your data. You have granular privacy controls — choose who can see your profile, your gallery, your social links, and more. You can also delete your account and all data at any time.</div></div>
+        </div>
+        <div class="faq-item animate-on-scroll">
+          <div class="faq-q" onclick="toggleFaq(this)">Which colleges are currently supported? <span class="faq-arrow">⌄</span></div>
+          <div class="faq-a"><div class="faq-a-inner">We currently support 120+ colleges across India with dedicated communities for each. Starting with Punjab-region colleges (Chandigarh University, Chitkara, Thapar, LPU, PEC, Panjab University) and expanding to all major Indian institutions. If your college isn't listed, you can still sign up and we'll add it within 24 hours.</div></div>
+        </div>
+        <div class="faq-item animate-on-scroll delay-1">
+          <div class="faq-q" onclick="toggleFaq(this)">How does the AI matching work? <span class="faq-arrow">⌄</span></div>
+          <div class="faq-a"><div class="faq-a-inner">Our AI scores compatibility using interest vectors, department alignment, academic year proximity, communication style analysis, and behavioral signals. The more you interact with the platform, the smarter your recommendations get. Matching is always opt-in and you control your visibility.</div></div>
+        </div>
+        <div class="faq-item animate-on-scroll delay-2">
+          <div class="faq-q" onclick="toggleFaq(this)">Is this a dating app? <span class="faq-arrow">⌄</span></div>
+          <div class="faq-a"><div class="faq-a-inner">Genz-Collabs is primarily a social networking and collaboration platform for students. It supports multiple relationship intents — friendship, academic collaboration, project partnering, and yes, romantic connections too. You set your intent on your profile and our AI respects your preferences.</div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <div class="logo-row">
+          <div class="logo-icon">G</div>
+          <span class="logo-name">Genz-Collabs</span>
+        </div>
+        <p>The premium inter-college social platform for India's next generation of students. Connect, collaborate, and grow beyond your campus.</p>
+        <div class="footer-socials">
+          <div class="social-btn" onclick="showToast('🐦','Twitter','Opening Twitter...')">𝕏</div>
+          <div class="social-btn" onclick="showToast('📸','Instagram','Opening Instagram...')">📸</div>
+          <div class="social-btn" onclick="showToast('💼','LinkedIn','Opening LinkedIn...')">💼</div>
+          <div class="social-btn" onclick="showToast('💬','Discord','Opening Discord server...')">💬</div>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>Product</h4>
+        <ul>
+          <li><a href="#features">Features</a></li>
+          <li><a href="#pricing">Pricing</a></li>
+          <li><a href="#" onclick="showToast('📱','Mobile App','Coming to App Store & Play Store soon!')">Mobile App</a></li>
+          <li><a href="#" onclick="showToast('🔒','Security','Viewing security documentation...')">Security</a></li>
+          <li><a href="#" onclick="showToast('🗺️','Roadmap','Viewing product roadmap...')">Roadmap</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Company</h4>
+        <ul>
+          <li><a href="#">About Us</a></li>
+          <li><a href="#">Blog</a></li>
+          <li><a href="#">Careers</a></li>
+          <li><a href="#">Press Kit</a></li>
+          <li><a href="#">Contact</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Legal</h4>
+        <ul>
+          <li><a href="#">Privacy Policy</a></li>
+          <li><a href="#">Terms of Service</a></li>
+          <li><a href="#">Cookie Policy</a></li>
+          <li><a href="#">GDPR / DPDP</a></li>
+          <li><a href="#">Report Abuse</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2025 Genz-Collabs. Made with 💜 for students of India.</p>
+      <div class="footer-bottom-links">
+        <a href="#">Privacy</a>
+        <a href="#">Terms</a>
+        <a href="#">Cookies</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script>
+/* ===================== COLLEGES MARQUEE ===================== */
+const colleges=[
+  {name:"Chandigarh University",emoji:"🎓",count:"8.2k students"},
+  {name:"Chitkara University",emoji:"🏛️",count:"4.1k students"},
+  {name:"Thapar Institute",emoji:"⚙️",count:"3.6k students"},
+  {name:"LPU",emoji:"🌟",count:"12k students"},
+  {name:"PEC Chandigarh",emoji:"🔬",count:"2.8k students"},
+  {name:"Panjab University",emoji:"📚",count:"5.3k students"},
+  {name:"Amity University",emoji:"💼",count:"6.7k students"},
+  {name:"VIT Vellore",emoji:"🤖",count:"9.4k students"},
+  {name:"BITS Pilani",emoji:"🧠",count:"3.2k students"},
+  {name:"SRM University",emoji:"🚀",count:"7.8k students"},
+  {name:"NIT Trichy",emoji:"⚡",count:"4.9k students"},
+  {name:"IIT Delhi",emoji:"🏆",count:"2.1k students"},
+];
+const marquee=document.getElementById('marquee');
+const doubled=[...colleges,...colleges];
+doubled.forEach(c=>{
+  const el=document.createElement('div');
+  el.className='college-pill';
+  el.innerHTML=`<span class="college-emoji">${c.emoji}</span><span class="college-name">${c.name}</span><span class="college-count">${c.count}</span>`;
+  marquee.appendChild(el);
+});
+
+/* ===================== ONBOARD ===================== */
+function enterApp(){
+  document.getElementById('onboard').classList.add('exit');
+  setTimeout(()=>{
+    document.getElementById('onboard').style.display='none';
+    showDynamicIsland('🎉','Welcome to Genz-Collabs!');
+    setTimeout(()=>showToast('👋','Hey there!','50,000+ students are waiting to connect with you.'),1200);
+  },600);
+}
+
+/* ===================== TOAST ===================== */
+let toastTimer;
+function showToast(icon,title,sub){
+  clearTimeout(toastTimer);
+  document.getElementById('toast-icon').textContent=icon;
+  document.getElementById('toast-t1').textContent=title;
+  document.getElementById('toast-t2').textContent=sub;
+  document.getElementById('toast').classList.add('show');
+  toastTimer=setTimeout(hideToast,3500);
+}
+function hideToast(){document.getElementById('toast').classList.remove('show')}
+
+/* ===================== DYNAMIC ISLAND ===================== */
+let diTimer;
+function showDynamicIsland(icon,text){
+  clearTimeout(diTimer);
+  document.getElementById('di-icon').textContent=icon;
+  document.getElementById('di-text').textContent=text;
+  document.getElementById('dynamicIsland').classList.add('show');
+  diTimer=setTimeout(()=>document.getElementById('dynamicIsland').classList.remove('show'),3000);
+}
+
+/* ===================== SIGNUP ===================== */
+function handleSignup(){
+  const college=document.getElementById('collegeSelect').value;
+  const selected=[...document.querySelectorAll('.form-tag.selected')].map(t=>t.textContent);
+  if(!college){showToast('⚠️','Oops!','Please select your college first.');return;}
+  if(selected.length===0){showToast('⚠️','Add interests!','Pick at least one interest to find better matches.');return;}
+  showToast('🎉','Account Created!','Welcome to Genz-Collabs! Verifying your email...');
+  showDynamicIsland('💜','Profile created! 50k+ students await');
+}
+
+function toggleTag(el){el.classList.toggle('selected')}
+function scrollToSignup(){document.getElementById('signup').scrollIntoView({behavior:'smooth'})}
+
+/* ===================== MOBILE MENU ===================== */
+function toggleMobileMenu(){
+  const m=document.getElementById('mobileMenu');
+  m.classList.toggle('open');
+  document.getElementById('hamburger').style.opacity=m.classList.contains('open')?'0.5':'1';
+}
+function closeMobileMenu(){
+  document.getElementById('mobileMenu').classList.remove('open');
+  document.getElementById('hamburger').style.opacity='1';
+}
+
+/* ===================== FAQ ===================== */
+function toggleFaq(el){
+  const item=el.closest('.faq-item');
+  const answer=item.querySelector('.faq-a');
+  const inner=item.querySelector('.faq-a-inner');
+  const isOpen=item.classList.contains('open');
+  document.querySelectorAll('.faq-item.open').forEach(i=>{
+    i.classList.remove('open');
+    i.querySelector('.faq-a').style.height='0';
+  });
+  if(!isOpen){
+    item.classList.add('open');
+    answer.style.height=inner.offsetHeight+'px';
+  }
+}
+
+/* ===================== SCROLL ANIMATIONS ===================== */
+const observer=new IntersectionObserver((entries)=>{
+  entries.forEach(e=>{if(e.isIntersecting)e.target.classList.add('visible')});
+},{threshold:0.12});
+document.querySelectorAll('.animate-on-scroll').forEach(el=>observer.observe(el));
+
+/* ===================== NAV SCROLL EFFECT ===================== */
+window.addEventListener('scroll',()=>{
+  const nav=document.getElementById('navbar');
+  if(window.scrollY>40){
+    nav.style.background='rgba(6,6,15,0.92)';
+    nav.style.boxShadow='0 4px 40px rgba(0,0,0,0.4)';
+  } else {
+    nav.style.background='rgba(6,6,15,0.7)';
+    nav.style.boxShadow='none';
+  }
+  // active nav link
+  const sections=['home','features','how','pricing','faq'];
+  sections.forEach(id=>{
+    const sec=document.getElementById(id);
+    const link=document.querySelector(`.nav-link[href="#${id}"]`);
+    if(!sec||!link)return;
+    const rect=sec.getBoundingClientRect();
+    if(rect.top<=100&&rect.bottom>=100)link.classList.add('active');
+    else link.classList.remove('active');
+  });
+});
+
+/* ===================== AUTO NOTIFICATIONS ===================== */
+const notifs=[
+  {icon:'💜',t:'New Match!',s:'Priya from Chitkara just liked your profile'},
+  {icon:'💬',t:'Message',s:'Rohan: "Hey! Are you coming to the hackathon?"'},
+  {icon:'🎉',t:'Community Update',s:'42 new members joined Campus Coders today'},
+  {icon:'⭐',t:'Trending!',s:"Your post is trending in Chandigarh University's feed"},
+  {icon:'🤝',t:'Collab Request',s:'Dev wants to work on a project with you'},
+];
+let nIdx=0;
+function autoNotif(){
+  const n=notifs[nIdx%notifs.length];
+  showToast(n.icon,n.t,n.s);
+  nIdx++;
+}
+// Trigger a few notifications after load (once onboard is dismissed)
+setTimeout(()=>{if(document.getElementById('onboard').style.display==='none')autoNotif()},5000);
+setTimeout(()=>{if(document.getElementById('onboard').style.display==='none')autoNotif()},10000);
+</script>
+</body>
+</html>
